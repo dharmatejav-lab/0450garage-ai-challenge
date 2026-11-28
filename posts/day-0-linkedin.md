@@ -30,6 +30,8 @@ Over the next 7 days I'm turning each session into one tool for 0450 Garage:
 
 By the end I want one AI-assisted workflow from enquiry to handover, built in public.
 
+Code (open source): https://github.com/dharmatejav-lab/0450garage-ai-challenge
+
 Thanks @growthschoolio for Day 0!
 
 #GrowthSchool #7DayAIChallenge #GenerativeAI #BuildInPublic #ClaudeAI
