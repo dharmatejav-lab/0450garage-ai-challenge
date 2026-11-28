@@ -1,0 +1,10 @@
+{
+  "name": "0450garage-day0-restoration-advisor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Day 0 of the 7-Day AI Challenge: a Claude-powered restoration advisor for 0450 Garage, built on a CoStar system prompt.",
+  "scripts": { "start": "node --env-file-if-exists=.env server.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "@anthropic-ai/sdk": "^1.14.0" }
+}

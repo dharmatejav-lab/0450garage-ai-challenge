@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>0450 Restoration Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4E9E3; --cream2:#EADCD3; --brown:#331C10; --brown2:#4A2C1C; --muted:#6B5446; --line:#D9C6B9;
+  --bad:#9A3B2A; --good:#2F5D3A;
+  --f-disp:"Bebas Neue","Arial Narrow",sans-serif; --f-text:"Outfit",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--brown);font-family:var(--f-text);font-size:16px;line-height:1.5}
+header{background:var(--brown);color:var(--cream);padding:18px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0}
+h1{font-family:var(--f-disp);font-weight:400;letter-spacing:.04em;font-size:38px;margin:0;line-height:1}
+header p{margin:0;color:#D7C3B6;font-size:14px}
+.tag{font-size:12px;border:1px solid #6B4A38;border-radius:99px;padding:2px 10px;color:#D7C3B6;margin-left:auto}
+main.wrap{padding:22px 16px 40px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{font:600 14px var(--f-text);padding:8px 16px;border-radius:99px;border:1.5px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--brown);color:var(--cream)}
+.panel{display:none}.panel.on{display:block}
+.card{background:#FBF5F1;border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-family:var(--f-disp);font-weight:400;font-size:26px;letter-spacing:.03em;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 14px;font-size:15px}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:280px;max-height:60vh;overflow:auto;padding:4px 2px 10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;white-space:normal;overflow-wrap:anywhere}
+.msg.user{align-self:flex-end;background:var(--brown);color:var(--cream);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--cream2);border-bottom-left-radius:4px}
+.msg.err{align-self:stretch;background:#F6DAD3;color:var(--bad);max-width:100%}
+.msg p{margin:.3em 0}.msg ul{margin:.3em 0;padding-left:1.2em}
+.msg h3,.msg h4{font-family:var(--f-disp);font-weight:400;letter-spacing:.03em;font-size:20px;margin:.6em 0 .2em}
+.msg table{border-collapse:collapse;width:100%;font-size:14px;margin:.4em 0;display:block;overflow-x:auto}
+.msg th,.msg td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.msg th{background:#E1CFC3}
+.meta{font-size:12px;color:var(--muted);margin-top:2px}
+form.ask{display:flex;gap:8px;margin-top:10px}
+textarea{flex:1;font:16px var(--f-text);color:var(--brown);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;resize:vertical;min-height:48px}
+textarea:focus{outline:2px solid var(--brown);outline-offset:1px}
+.btn{font:600 15px var(--f-text);background:var(--brown);color:var(--cream);border:0;border-radius:12px;padding:0 18px;cursor:pointer;min-height:48px}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn.ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font:13px var(--f-text);border:1px dashed var(--muted);background:transparent;color:var(--brown);border-radius:99px;padding:4px 10px;cursor:pointer}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col h3{font-family:var(--f-disp);font-weight:400;font-size:22px;letter-spacing:.03em;margin:0 0 4px}
+.col.bad h3{color:var(--bad)}.col.good h3{color:var(--good)}
+.col .out{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:160px;font-size:15px}
+.col .out table{border-collapse:collapse;width:100%;font-size:13px;display:block;overflow-x:auto}
+.col .out th,.col .out td{border:1px solid var(--line);padding:3px 6px;text-align:left}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;max-height:360px;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stat{background:var(--brown);color:var(--cream);border-radius:12px;padding:12px}
+.stat b{display:block;font-family:var(--f-disp);font-weight:400;font-size:34px;line-height:1}
+.stat span{font-size:13px;color:#D7C3B6}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0;padding:0;list-style:none;font-size:13px}
+.steps li{background:var(--cream2);border-radius:8px;padding:6px 10px}
+.steps li.hl{background:var(--brown);color:var(--cream)}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}h1{font-size:32px}.tag{margin-left:0}.msg{max-width:96%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>0450 Restoration Advisor</h1>
+  <p>Tell us about your vehicle. Get an inspection-ready restoration brief.</p>
+  <span class="tag">7-Day AI Challenge · Day 0</span>
+</div></header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="advisor">Advisor chat</button>
+    <button role="tab" aria-selected="false" data-tab="lab">Prompt lab: bad vs CoStar</button>
+    <button role="tab" aria-selected="false" data-tab="tokens">Token meter</button>
+  </div>
+
+  <!-- 1. Advisor chat: system prompt + one-question-at-a-time interview -->
+  <section class="panel on" id="advisor">
+    <div class="card">
+      <h2>Advisor chat</h2>
+      <p class="lede">The advisor asks one question at a time, like the coffee-shop barista, then writes a restoration brief: recommended level, work list, parts availability and a rough budget band.</p>
+      <div class="chips" id="starters">
+        <button class="chip">I have my grandfather's 1978 Yezdi Roadking. It hasn't started in 6 years.</button>
+        <button class="chip">Want to restore an old Bajaj Chetak scooter for my daughter</button>
+        <button class="chip">My 1995 Maruti 800 has rust on the floor. Worth restoring?</button>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="ask" id="askForm">
+        <textarea id="askInput" placeholder="Describe your vehicle and what you want..." rows="2" required></textarea>
+        <button class="btn" id="askBtn">Send</button>
+      </form>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost" id="resetBtn" type="button">New conversation</button>
+        <span class="meta" id="chatMeta"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Prompt lab: same message, two system prompts -->
+  <section class="panel" id="lab">
+    <div class="card">
+      <h2>Prompt lab</h2>
+      <p class="lede">The same model gets the same customer message twice. On the left the system prompt has no context; on the right it is the CoStar prompt (Context, Objective, Steps, Tools/format, Audience, Reflection). Without context, the AI has to assume.</p>
+      <form class="ask" id="labForm">
+        <textarea id="labInput" rows="2" required>I want to restore my old bike. How much will it cost?</textarea>
+        <button class="btn" id="labBtn">Run both</button>
+      </form>
+      <div class="grid2" style="margin-top:14px">
+        <div class="col bad"><h3>Bad prompt</h3><div class="meta">System: "You are a helpful assistant."</div><div class="out" id="outBad">-</div><div class="meta" id="metaBad"></div></div>
+        <div class="col good"><h3>CoStar prompt</h3><div class="meta">System: 0450 persona, process, steps, format, reflection</div><div class="out" id="outGood">-</div><div class="meta" id="metaGood"></div></div>
+      </div>
+      <details><summary>Read the full CoStar system prompt</summary><pre id="sysPrompt">Loading...</pre></details>
+    </div>
+  </section>
+
+  <!-- 3. Token meter: tokenization and cost -->
+  <section class="panel" id="tokens">
+    <div class="card">
+      <h2>Token meter</h2>
+      <p class="lede">Step 1 of how an LLM works is tokenization: text becomes numbers before the model reads it, and you pay per token. Type anything and count it with Claude's own tokenizer.</p>
+      <form class="ask" id="tokForm">
+        <textarea id="tokInput" rows="4" required>Need a new clutch plate and carburettor kit for a 1982 Yezdi Classic. Local shop or wholesale?</textarea>
+        <button class="btn" id="tokBtn">Count</button>
+      </form>
+      <div class="stats">
+        <div class="stat"><b id="tWords">-</b><span>words</span></div>
+        <div class="stat"><b id="tTokens">-</b><span>tokens</span></div>
+        <div class="stat"><b id="tCost">-</b><span>input cost (USD)</span></div>
+      </div>
+      <ul class="steps" aria-label="How an LLM answers">
+        <li class="hl">1 Tokenization</li><li>2 Embeddings</li><li>3 Self-attention</li><li>4 Next-token prediction</li><li>5 Response</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>0450 Garage · Restoration &amp; Spare Parts · Built with Claude for the 7-Day AI Challenge</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// Small Markdown renderer: headings, bold, bullets, tables, paragraphs. Escapes HTML first.
+function md(src) {
+  const lines = esc(src).split("\n");
+  let html = "", list = false, table = null;
+  const inline = (t) => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const flushList = () => { if (list) { html += "</ul>"; list = false; } };
+  const flushTable = () => {
+    if (!table) return;
+    const rows = table.filter((r) => !/^\s*\|?\s*:?-{2,}/.test(r));
+    const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+    html += "<table><tr>" + cells(rows[0]).map((c) => `<th>${c}</th>`).join("") + "</tr>" +
+      rows.slice(1).map((r) => "<tr>" + cells(r).map((c) => `<td>${c}</td>`).join("") + "</tr>").join("") + "</table>";
+    table = null;
+  };
+  for (const line of lines) {
+    if (/^\s*\|/.test(line)) { flushList(); (table ??= []).push(line); continue; }
+    flushTable();
+    const h = line.match(/^#{1,4}\s+(.*)/);
+    const li = line.match(/^\s*[-*]\s+(.*)/) || line.match(/^\s*\d+\.\s+(.*)/);
+    if (h) { flushList(); html += `<h3>${inline(h[1])}</h3>`; }
+    else if (li) { if (!list) { html += "<ul>"; list = true; } html += `<li>${inline(li[1])}</li>`; }
+    else if (line.trim()) { flushList(); html += `<p>${inline(line)}</p>`; }
+    else flushList();
+  }
+  flushList(); flushTable();
+  return html;
+}
+
+async function api(path, body) {
+  const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+const usd = (n) => "$" + (n < 0.01 ? n.toFixed(5) : n.toFixed(4));
+
+// Tabs
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("on", p.id === b.dataset.tab));
+}));
+
+// 1. Advisor chat
+let history = [], spent = 0;
+const chatEl = $("#chat");
+function bubble(role, text) {
+  const d = document.createElement("div");
+  d.className = "msg " + role;
+  if (role === "ai") d.innerHTML = md(text); else d.textContent = text;
+  chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
+  return d;
+}
+function greet() {
+  chatEl.innerHTML = ""; history = []; spent = 0; $("#chatMeta").textContent = "";
+  bubble("ai", "Namaste, welcome to **0450 Garage**. Which vehicle are you thinking of restoring?");
+}
+async function sendChat(text) {
+  bubble("user", text);
+  history.push({ role: "user", content: text });
+  $("#askBtn").disabled = true;
+  const wait = bubble("ai", "...");
+  try {
+    const { text: reply, usage } = await api("/api/chat", { mode: "costar", messages: history });
+    wait.innerHTML = md(reply);
+    history.push({ role: "assistant", content: reply });
+    if (usage) { spent += usage.cost_usd; $("#chatMeta").textContent = `Last turn: ${usage.input_tokens} in / ${usage.output_tokens} out tokens · conversation cost ${usd(spent)}`; }
+  } catch (e) {
+    wait.remove(); history.pop(); bubble("err", e.message);
+  } finally { $("#askBtn").disabled = false; }
+}
+$("#askForm").addEventListener("submit", (e) => { e.preventDefault(); const t = $("#askInput").value.trim(); if (t) { $("#askInput").value = ""; sendChat(t); } });
+$("#askInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#askForm").requestSubmit(); } });
+$("#starters").addEventListener("click", (e) => { if (e.target.classList.contains("chip")) sendChat(e.target.textContent); });
+$("#resetBtn").addEventListener("click", greet);
+greet();
+
+// 2. Prompt lab
+$("#labForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("#labInput").value.trim(); if (!text) return;
+  $("#labBtn").disabled = true;
+  const run = async (mode, out, meta) => {
+    $(out).textContent = "Thinking..."; $(meta).textContent = "";
+    try {
+      const { text: reply, usage } = await api("/api/chat", { mode, messages: [{ role: "user", content: text }] });
+      $(out).innerHTML = md(reply);
+      if (usage) $(meta).textContent = `${usage.input_tokens} in / ${usage.output_tokens} out tokens · ${usd(usage.cost_usd)}`;
+    } catch (err) { $(out).textContent = err.message; }
+  };
+  await Promise.all([run("bad", "#outBad", "#metaBad"), run("costar", "#outGood", "#metaGood")]);
+  $("#labBtn").disabled = false;
+});
+fetch("/api/config").then((r) => r.json()).then((c) => { $("#sysPrompt").textContent = c.prompts.costar.system; }).catch(() => {});
+
+// 3. Token meter
+$("#tokForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#tokBtn").disabled = true;
+  try {
+    const { words, tokens, input_cost_usd } = await api("/api/tokens", { text: $("#tokInput").value });
+    $("#tWords").textContent = words; $("#tTokens").textContent = tokens; $("#tCost").textContent = usd(input_cost_usd);
+  } catch (err) { $("#tTokens").textContent = "!"; alert(err.message); }
+  finally { $("#tokBtn").disabled = false; }
+});
+</script>
+</body>
+</html>
