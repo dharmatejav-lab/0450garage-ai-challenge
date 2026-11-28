@@ -1,5 +1,12 @@
-import { config, handle } from "../lib/advisor.js";
-
-export function GET(request) {
-  return handle(request, config);
+// Loads the shared logic lazily so a load failure comes back as a readable
+// JSON error instead of Vercel's plain-text FUNCTION_INVOCATION_FAILED page.
+export async function GET(request) {
+  let lib;
+  try {
+    lib = await import("../lib/advisor.js");
+  } catch (err) {
+    console.error(err);
+    return Response.json({ error: "Server failed to start: " + String(err?.message || err) }, { status: 500 });
+  }
+  return lib.handle(request, lib.config);
 }

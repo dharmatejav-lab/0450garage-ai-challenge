@@ -176,7 +176,9 @@ function md(src) {
 
 async function api(path, body) {
   const r = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  const data = await r.json();
+  const raw = await r.text();
+  let data;
+  try { data = JSON.parse(raw); } catch { throw new Error(`Server error (HTTP ${r.status}): ${raw.trim().split("\n")[0] || "no details"}`); }
   if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
   return data;
 }
