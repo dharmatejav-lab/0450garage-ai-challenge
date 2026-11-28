@@ -1,92 +1,48 @@
-# Day 0 post (LinkedIn)
+# Day 0 post (LinkedIn), short version of Option A
 
 Challenge checklist: ✅ concept in my own words · ✅ practical task · ✅ prompt + output/screenshot · ✅ what I hope to build · ✅ @growthschoolio · ✅ #GrowthSchool #7DayAIChallenge · ✅ first comment
 
-Tagging: on LinkedIn, type "@" and pick each person from the dropdown, or the tag won't link.
-Replace [SPEAKER] with the Day 0 speaker(s) once confirmed.
+Before posting: fill in the [BARE PROMPT RESULT] and [SPEAKER] placeholders. Make tags by typing "@" and picking the person from the dropdown.
 
 ---
 
-## Option A (recommended): the customer question that started it
+"How much will it cost to restore my old bike?"
 
-"I want to restore my old bike. How much will it cost?"
+Almost every 0450 Garage enquiry starts like this, and it can't be answered without ten more questions.
 
-Almost every enquiry at 0450 Garage starts with that question. It can't be answered honestly without ten more questions.
+Day 0 of the 7-Day AI Challenge with @growthschoolio explained why AI struggles with it too: AI is a context engine, not a search engine. With no context, it doesn't say "I don't know". It assumes.
 
-Day 0 of the 7-Day AI Challenge with @growthschoolio taught me why AI tools struggle with it too.
+So I asked the same model the same question twice.
 
-An AI is a context engine, not a search engine. It turns my words into tokens, works out which parts matter most, then predicts the reply one token at a time. Give it no context and it doesn't say "I don't know". It assumes, and the answer comes out generic.
+With a bare prompt, it [BARE PROMPT RESULT].
 
-So I tried an experiment.
+With a CoStar system prompt, it replied: "Which bike is it? Please share the make, model and year." Then it asked one question at a time and wrote a full restoration brief.
 
-I sent the exact same customer question to the same model twice.
+Same model. Only the context changed.
 
-With a bare prompt ("You are a helpful assistant"), it [DESCRIBE WHAT YOUR PROMPT LAB SCREENSHOT SHOWS, e.g. "listed generic price ranges for a bike it knew nothing about"].
-
-With a system prompt written using the CoStar framework (context, objective, steps, format, audience, reflection), it replied:
-
-"The cost depends a lot on the bike and its condition, so I'll ask a few quick questions, one at a time, and then give you a rough estimate. Which bike is it?"
-
-Then it asked about the condition, budget and town, one question at a time, and wrote a restoration brief: the recommended level, the parts likely needed, where each part can be sourced, and a budget range marked as an estimate until inspection.
-
-Same model. The only change was the context I gave it.
-
-I turned it into a small live app for my garage. Screenshot attached.
-
-Over the next 7 days I'll turn each session into one tool for 0450 Garage: a parts finder, a lead desk, a before/after visualiser, a quote-writing skill, an automated lead pipeline and a parts-hunting agent.
-
-Thanks [SPEAKER] for a packed first session.
-
-If you run a small business: which question do your customers ask that can't be answered without ten more?
-
-#GrowthSchool #7DayAIChallenge #BuildInPublic #GenerativeAI #ClaudeAI
-
----
-
-## Option B: what I learned, then what I built
-
-Day 0 of the 7-Day AI Challenge, and I already have a working app.
-
-The idea that stuck with me from @growthschoolio's Foundations of Generative AI session: AI is a context engine, not a search engine.
-
-Google matches your keywords. A language model reads your whole prompt, decides what matters, and predicts an answer. When you leave out the context, it fills the gap with assumptions.
-
-My use case is 0450 Garage, my classic car and bike restoration service. Customers message "how much to restore my bike?", and a good answer needs the model, year, condition, budget and location first.
-
-So I wrote one system prompt using the CoStar framework and built a restoration advisor around it:
-→ it asks one question at a time, like a good mechanic would
-→ it recommends a restoration level and lists the parts likely needed
-→ it shows where each part can come from: a local shop, a wholesaler, an order, or a rare hunt
-→ it gives a budget range and says clearly that the inspection confirms it
-
-The prompt I tested: "I want to restore my old bike. How much will it cost?"
-Its first reply: "Which bike is it? Please share the make, model and year."
-
-That's the right first move, and it's the one a bare prompt skips.
-
-This week I'll add a parts finder, a database, image generation, a Claude skill, an n8n pipeline and an agent. One build a day, all public.
+I've turned it into a live app for my garage (screenshot attached). Over the next 7 days: one AI tool a day for 0450 Garage.
 
 Thanks [SPEAKER] for the session.
 
-What's one question you'd want an AI to ask before it answers you?
+Small business owners: what question do your customers ask that needs ten more before you can answer it?
 
-#GrowthSchool #7DayAIChallenge #BuildInPublic #GenerativeAI #ClaudeAI
+#GrowthSchool #7DayAIChallenge #BuildInPublic
 
 ---
 
-## Comments (post these yourself, right after publishing)
+## Comments (post right after publishing)
 
 **First comment (required, paste exactly):**
 
 Want to join the 7-Day AI Challenge?
 Sign up here: https://go.getowl.ai/7day
 
-**Second comment (your links; links in the post body reduce reach):**
+**Second comment:**
 
 Try the live app: https://day-0-restoration-advisor.vercel.app
-Code (open source): https://github.com/dharmatejav-lab/0450garage-ai-challenge
+Code: https://github.com/dharmatejav-lab/0450garage-ai-challenge
 
 ---
 
 ## Image
-Screenshot of the Prompt lab tab: "Run both" with the prompt above, showing both answers side by side.
+Prompt lab tab after "Run both" with the prompt above: the two answers side by side.
