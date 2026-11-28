@@ -28,3 +28,5 @@ npm start              # http://localhost:4500
 ```
 
 Needs Node 22+. The API key stays on the server and is never sent to the browser.
+
+To deploy on Vercel, see [day-0-restoration-advisor/README.md](day-0-restoration-advisor/README.md#deploy-on-vercel).

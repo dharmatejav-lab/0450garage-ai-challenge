@@ -24,17 +24,31 @@ A customer messages "I want to restore my old bike, how much?" An AI with no con
 ## Files
 
 ```
-server.mjs        Node server: /api/chat, /api/tokens; serves public/
-prompts.mjs       The CoStar system prompt and the "bad prompt" baseline
-public/index.html The UI in the 0450 brand: chat, prompt lab, token meter
+public/index.html  The UI in the 0450 brand: chat, prompt lab, token meter
+api/chat.js        POST /api/chat    one advisor turn   (Vercel function)
+api/tokens.js      POST /api/tokens  token count + cost (Vercel function)
+api/config.js      GET  /api/config  model + prompts    (Vercel function)
+lib/advisor.js     Shared logic: Claude calls, input limits, rate limit, errors
+prompts.mjs        The CoStar system prompt and the "bad prompt" baseline
+server.mjs         Local dev server that runs the same api/ handlers
+vercel.json        Serves public/ as static files; 60 s function timeout
 ```
 
-## Run
+## Run locally
 
 ```bash
 npm install
 cp .env.example .env   # add ANTHROPIC_API_KEY
 npm start              # http://localhost:4500
 ```
+
+## Deploy on Vercel
+
+1. In Vercel: **Add New → Project → Import** `dharmatejav-lab/0450garage-ai-challenge`.
+2. **Root Directory:** `day-0-restoration-advisor`. Framework preset: **Other**. Leave the build settings empty.
+3. **Environment Variables:** add `ANTHROPIC_API_KEY` with your key.
+4. Click **Deploy**. After that, every push to `main` redeploys automatically.
+
+**Protect your key.** The link is public and every chat is billed to your API key. The app caps message length, conversation length and reply length, and rate-limits each visitor. The only hard limit is a **monthly spend limit** on the key's workspace in the Anthropic Console, so set one before you share the link.
 
 The model is Claude Opus 5.5 at low effort, which is quick and cheap for chat. If a request is declined, the server-side fallback setting retries it automatically on a fallback model.
