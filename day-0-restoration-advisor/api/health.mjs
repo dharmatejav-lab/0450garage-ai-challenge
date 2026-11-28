@@ -3,7 +3,7 @@
 export async function GET() {
   const out = { ok: true, node: process.version, hasApiKey: Boolean(process.env.ANTHROPIC_API_KEY) };
   try {
-    await import("../lib/advisor.js");
+    await import("../lib/advisor.mjs");
     out.advisorLoads = true;
   } catch (err) {
     out.advisorLoads = false;

@@ -3,10 +3,10 @@
 export async function POST(request) {
   let lib;
   try {
-    lib = await import("../lib/advisor.js");
+    lib = await import("../lib/advisor.mjs");
   } catch (err) {
     console.error(err);
     return Response.json({ error: "Server failed to start: " + String(err?.message || err) }, { status: 500 });
   }
-  return lib.handle(request, lib.chat);
+  return lib.handle(request, lib.countTokens);
 }

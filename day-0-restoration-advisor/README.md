@@ -25,10 +25,10 @@ A customer messages "I want to restore my old bike, how much?" An AI with no con
 
 ```
 public/index.html  The UI in the 0450 brand: chat, prompt lab, token meter
-api/chat.js        POST /api/chat    one advisor turn   (Vercel function)
-api/tokens.js      POST /api/tokens  token count + cost (Vercel function)
-api/config.js      GET  /api/config  model + prompts    (Vercel function)
-lib/advisor.js     Shared logic: Claude calls, input limits, rate limit, errors
+api/chat.mjs       POST /api/chat    one advisor turn   (Vercel function)
+api/tokens.mjs     POST /api/tokens  token count + cost (Vercel function)
+api/config.mjs     GET  /api/config  model + prompts    (Vercel function)
+lib/advisor.mjs    Shared logic: Claude calls, input limits, rate limit, errors
 prompts.mjs        The CoStar system prompt and the "bad prompt" baseline
 server.mjs         Local dev server that runs the same api/ handlers
 vercel.json        Serves public/ as static files; 60 s function timeout

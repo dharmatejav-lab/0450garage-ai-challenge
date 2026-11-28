@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const PUBLIC_DIR = join(ROOT, "public");
 const PORT = Number(process.env.PORT) || 4500;
-const ROUTES = { "/api/chat": "./api/chat.js", "/api/tokens": "./api/tokens.js", "/api/config": "./api/config.js", "/api/health": "./api/health.js" };
+const ROUTES = { "/api/chat": "./api/chat.mjs", "/api/tokens": "./api/tokens.mjs", "/api/config": "./api/config.mjs", "/api/health": "./api/health.mjs" };
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml" };
 
 async function toWebRequest(req) {
