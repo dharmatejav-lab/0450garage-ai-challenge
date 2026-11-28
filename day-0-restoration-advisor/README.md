@@ -30,7 +30,7 @@ api/tokens.mjs     POST /api/tokens  token count + cost (Vercel function)
 api/config.mjs     GET  /api/config  model + prompts    (Vercel function)
 lib/advisor.mjs    Shared logic: Claude calls, input limits, rate limit, errors
 prompts.mjs        The CoStar system prompt and the "bad prompt" baseline
-server.mjs         Local dev server that runs the same api/ handlers
+scripts/dev-server.mjs  Local dev server that runs the same api/ handlers
 vercel.json        Serves public/ as static files; 60 s function timeout
 ```
 
