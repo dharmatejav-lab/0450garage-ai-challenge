@@ -75,7 +75,8 @@
       "parameters": {
         "model": "openai/gpt-4.1-mini",
         "options": {
-          "temperature": 0.3
+          "temperature": 0.3,
+          "maxTokens": 500
         }
       },
       "id": "f42b2318-05be-556f-9127-31cf5ad7a973",
@@ -136,7 +137,8 @@
       "parameters": {
         "model": "openai/gpt-4.1-mini",
         "options": {
-          "temperature": 0.4
+          "temperature": 0.4,
+          "maxTokens": 1000
         }
       },
       "id": "34a0f00f-6cfd-57d2-8952-280b5146d3b7",
