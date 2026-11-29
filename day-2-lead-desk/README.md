@@ -12,7 +12,7 @@ Every 0450 Garage job starts with an enquiry, and most enquiries say too little:
 | [`gem-prompt.md`](gem-prompt.md) | The bot's instructions in the workbook's markdown structure: Role, Objective, Context, Instructions, Notes. Paste it into the GPT or Gem builder. |
 | [`knowledge/0450-garage-knowledge.md`](knowledge/0450-garage-knowledge.md) | The knowledge file to upload. It is the bot's only source of facts about 0450. Fill in the `[ ]` items. |
 | [`test-inputs.md`](test-inputs.md) | Three test enquiries (easy, vague, edge case) and what a pass looks like. |
-| [`n8n/0450-lead-desk.json`](n8n/0450-lead-desk.json) | The n8n workflow. Import it with **Import from file**. |
+| [`n8n/0450-lead-desk.json`](n8n/0450-lead-desk.json) | The n8n workflow. Import it with **Import from file**. Checked by importing into n8n 1.123. |
 
 ## What Day 2 taught, and where it is here
 
@@ -39,6 +39,8 @@ AI classifier (GPT-4.1 mini via OpenRouter): from + subject + body
         ├── Promotion / newsletter ► archive (out of the inbox, not deleted)
         └── Other ─────────────────► no action
 ```
+
+![The Lead Desk workflow in n8n](n8n/canvas.png)
 
 I changed two things from the live demo on purpose: promotions are **archived, not deleted** (reversible if the AI gets one wrong), and replies are **drafts, not sends**.
 
