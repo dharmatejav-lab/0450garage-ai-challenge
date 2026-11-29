@@ -12,7 +12,8 @@ Every 0450 Garage job starts with an enquiry, and most enquiries say too little:
 | [`gem-prompt.md`](gem-prompt.md) | The bot's instructions in the workbook's markdown structure: Role, Objective, Context, Instructions, Notes. Paste it into the GPT or Gem builder. |
 | [`knowledge/0450-garage-knowledge.md`](knowledge/0450-garage-knowledge.md) | The knowledge file to upload. It is the bot's only source of facts about 0450. Fill in the `[ ]` items. |
 | [`test-inputs.md`](test-inputs.md) | Three test enquiries (easy, vague, edge case) and what a pass looks like. |
-| [`n8n/0450-lead-desk.json`](n8n/0450-lead-desk.json) | The n8n workflow. Import it with **Import from file**. Checked by importing into n8n 1.123. |
+| [`n8n/0450-lead-desk.json`](n8n/0450-lead-desk.json) | The n8n workflow, exported from the live, published version. Import it with **Import from file**. Replies are signed `0450garage` only, with no personal name. |
+| [`n8n/0450-lead-desk-error-alert.json`](n8n/0450-lead-desk-error-alert.json) | The error workflow. If a Lead Desk run fails, it emails an alert with the failed step, the error and a link to the run. **Set your own alert address after import** (see setup step 7). |
 
 ## What Day 2 taught, and where it is here
 
@@ -52,6 +53,9 @@ I changed two things from the live demo on purpose: promotions are **archived, n
 4. In Gmail, create two labels: `0450 Lead` and `0450 Jobs`. Pick them in the *Label: 0450 Lead* and *Label: 0450 Jobs* nodes.
 5. Send yourself a test enquiry from [`test-inputs.md`](test-inputs.md), click **Fetch test event** on the trigger, and run node by node.
 6. When the drafts look right, **Publish**. Local n8n only runs while the laptop is on.
+7. **Failure alerts:** import `n8n/0450-lead-desk-error-alert.json`, add the Gmail credential to *Email failure alert*, and replace `YOUR_ALERT_EMAIL@example.com` in its **To** field with your own address. Use a personal inbox, not the 0450 business inbox, so the Lead Desk does not classify its own alerts. Publish it, then in the Lead Desk go to **Settings → Error workflow** and pick *0450 Lead Desk - Error alert*.
+
+The exported files still hold my Gmail label IDs and credential names. After import, re-pick the labels in the two label nodes and select your own credentials.
 
 ## Build the bot (Activity 4)
 

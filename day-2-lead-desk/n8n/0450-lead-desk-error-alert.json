@@ -1,0 +1,68 @@
+{
+  "name": "0450 Lead Desk - Error alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9d00f827-d6a1-4da0-9c8a-c7f6f2371297",
+      "name": "When Lead Desk fails"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "YOUR_ALERT_EMAIL@example.com",
+        "subject": "=n8n alert: {{ $json.workflow.name }} failed",
+        "emailType": "text",
+        "message": "=The workflow \"{{ $json.workflow.name }}\" failed.\n\nFailed step: {{ $json.execution.lastNodeExecuted || 'unknown' }}\nError: {{ $json.execution.error ? $json.execution.error.message : 'No error message' }}\nTime: {{ $now.setZone('Asia/Kolkata').toFormat('dd LLL yyyy, HH:mm') }} IST\n\nOpen the failed run: {{ $json.execution.url || 'link not available' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2593c54a-8569-4737-b20b-3486f13a53dd",
+      "name": "Email failure alert",
+      "webhookId": "4c2925bd-0b3a-492e-b9f9-9c17d3a78f74",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When Lead Desk fails": {
+      "main": [
+        [
+          {
+            "node": "Email failure alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "060cb55b-7277-402f-938c-413954bc6e16",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "RaUnaWyXBo7fcZ1R",
+  "tags": []
+}

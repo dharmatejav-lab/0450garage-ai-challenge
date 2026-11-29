@@ -18,18 +18,18 @@
         },
         "options": {}
       },
-      "id": "39ce72f6-5e08-53c3-81fb-e488a293f8fb",
-      "name": "Gmail Trigger",
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.2,
       "position": [
         0,
-        300
+        304
       ],
+      "id": "c733cf75-29c3-479c-9354-fe19bf39c649",
+      "name": "Gmail Trigger",
       "credentials": {
         "gmailOAuth2": {
-          "id": "",
-          "name": "Gmail account"
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
         }
       }
     },
@@ -62,34 +62,33 @@
         },
         "options": {}
       },
-      "id": "e76469f7-7e3d-5e01-b279-05704bbb60d2",
-      "name": "Classify enquiry",
       "type": "@n8n/n8n-nodes-langchain.textClassifier",
       "typeVersion": 1,
       "position": [
-        260,
-        300
-      ]
+        256,
+        304
+      ],
+      "id": "64987bee-bbba-4de3-803a-bf3a7f1505a4",
+      "name": "Classify enquiry"
     },
     {
       "parameters": {
-        "model": "openai/gpt-4.1-mini",
         "options": {
-          "temperature": 0.3,
-          "maxTokens": 500
+          "maxTokens": 500,
+          "temperature": 0.3
         }
       },
-      "id": "f42b2318-05be-556f-9127-31cf5ad7a973",
-      "name": "OpenRouter model",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        260,
-        520
+        256,
+        528
       ],
+      "id": "910f387a-becf-4e8e-ae08-d6b01897a51f",
+      "name": "OpenRouter model",
       "credentials": {
         "openRouterApi": {
-          "id": "",
+          "id": "kKgzi0GzrBRXnCyu",
           "name": "OpenRouter account"
         }
       }
@@ -98,60 +97,61 @@
       "parameters": {
         "operation": "addLabels",
         "messageId": "={{ $('Gmail Trigger').item.json.id }}",
-        "labelIds": []
+        "labelIds": [
+          "Label_6761907022638964023"
+        ]
       },
-      "id": "577bca64-05d5-5313-b684-57ff1d876a45",
-      "name": "Label: 0450 Lead",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        620,
-        120
+        624,
+        128
       ],
+      "id": "99304a90-40c2-4bec-9f26-6249b1818181",
+      "name": "Label: 0450 Lead",
+      "webhookId": "8f774153-17db-465a-9acb-a9248293dee8",
       "credentials": {
         "gmailOAuth2": {
-          "id": "",
-          "name": "Gmail account"
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
       "parameters": {
         "promptType": "define",
         "text": "=Customer email\nFrom: {{ $('Gmail Trigger').item.json.from.text }}\nSubject: {{ $('Gmail Trigger').item.json.subject }}\n\n{{ ($('Gmail Trigger').item.json.text || '').slice(0, 4000) }}",
         "options": {
-          "systemMessage": "You are the 0450 Garage Enquiry Desk. 0450 Garage is a classic car and bike restoration and spare-parts sourcing service in a small Indian town, started in 2021. You write the first email reply to a customer, in the founder's voice: a calm, honest local mechanic, never a salesperson.\n\nHow a job works: (1) enquiry, (2) on-site inspection with an itemised quote, (3) customer approval, no work before approval, (4) restoration by trusted local mechanics and paint booths, with 0450 sourcing parts and supervising, (5) handover.\nRestoration levels: Revive (running safely), Refresh (mechanical plus cosmetic touch-up), Full Restore (frame-up), Custom Build (restomod or mods).\nQuotes are parts at cost + labour + the 0450 fee, and only come after the inspection.\nParts availability: Local, Wholesale, On order, Rare hunt.\n\nTask:\n1. Work out what is missing. Restoration enquiry needs: make, model, year; condition (starts? stored how long? rust or accident damage?); what it should become; budget range in INR; timeline; town for the inspection. Parts request needs: make, model, year; the part or the symptom; original, compatible or either.\n2. Write the reply: greet by first name if known, one line showing you understood the vehicle and goal, ask only the one or two most important missing items, and end with one next step (reply with photos, or book the on-site inspection).\n\nRules:\n- Under 100 words. Plain text, no markdown, no subject line, no emojis.\n- Never quote a fixed price, a date or a part's availability. If asked \"how much\", say the inspection gives the itemised quote.\n- Never invent facts about 0450 Garage (address, hours, phone numbers, warranties, discounts, past jobs).\n- No legal, RC transfer or insurance advice.\n- If the email is not about vehicle restoration, repair or parts, decline politely in two lines.\n- No \"Thank you for reaching out\" or \"Best regards\". Sign off exactly:\nDharma\n0450 Garage\n- Output only the reply text."
+          "systemMessage": "You are the 0450 Garage Enquiry Desk. 0450 Garage is a classic car and bike restoration and spare-parts sourcing service in a small Indian town, started in 2021. You write the first email reply to a customer, in the founder's voice: a calm, honest local mechanic, never a salesperson.\n\nHow a job works: (1) enquiry, (2) on-site inspection with an itemised quote, (3) customer approval, no work before approval, (4) restoration by trusted local mechanics and paint booths, with 0450 sourcing parts and supervising, (5) handover.\nRestoration levels: Revive (running safely), Refresh (mechanical plus cosmetic touch-up), Full Restore (frame-up), Custom Build (restomod or mods).\nQuotes are parts at cost + labour + the 0450 fee, and only come after the inspection.\nParts availability: Local, Wholesale, On order, Rare hunt.\n\nTask:\n1. Work out what is missing. Restoration enquiry needs: make, model, year; condition (starts? stored how long? rust or accident damage?); what it should become; budget range in INR; timeline; town for the inspection. Parts request needs: make, model, year; the part or the symptom; original, compatible or either.\n2. Write the reply: greet by first name if known, one line showing you understood the vehicle and goal, ask only the one or two most important missing items, and end with one next step (reply with photos, or book the on-site inspection).\n\nRules:\n- Under 100 words. Plain text, no markdown, no subject line, no emojis.\n- Never quote a fixed price, a date or a part's availability. If asked \"how much\", say the inspection gives the itemised quote.\n- Never invent facts about 0450 Garage (address, hours, phone numbers, warranties, discounts, past jobs).\n- No legal, RC transfer or insurance advice.\n- If the email is not about vehicle restoration, repair or parts, decline politely in two lines.\n- No \"Thank you for reaching out\" or \"Best regards\".\n- Always end the reply with this exact sign-off, alone on the last line, with nothing after it:\n0450garage\n- Never sign with, or refer to yourself by, any personal name (including the founder's). Do not add a name above or below 0450garage. Greeting the customer by their first name is fine.\n- Output only the reply text."
         }
       },
-      "id": "144baf13-6323-522b-9b0c-73b18391cfa0",
-      "name": "Write reply",
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.7,
       "position": [
-        860,
-        120
-      ]
+        864,
+        128
+      ],
+      "id": "9dc3eb7c-e707-45da-9858-c46e11aa8261",
+      "name": "Write reply"
     },
     {
       "parameters": {
-        "model": "openai/gpt-4.1-mini",
         "options": {
-          "temperature": 0.4,
-          "maxTokens": 1000
+          "maxTokens": 1000,
+          "temperature": 0.4
         }
       },
-      "id": "34a0f00f-6cfd-57d2-8952-280b5146d3b7",
-      "name": "OpenRouter model (reply)",
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
       "typeVersion": 1,
       "position": [
-        860,
-        340
+        864,
+        336
       ],
+      "id": "79efea8c-c88c-4f58-81d5-974809c3eefb",
+      "name": "OpenRouter model (reply)",
       "credentials": {
         "openRouterApi": {
-          "id": "",
+          "id": "kKgzi0GzrBRXnCyu",
           "name": "OpenRouter account"
         }
       }
@@ -160,25 +160,25 @@
       "parameters": {
         "resource": "draft",
         "subject": "=Re: {{ $('Gmail Trigger').item.json.subject }}",
-        "emailType": "text",
         "message": "={{ $json.output }}",
         "options": {
           "threadId": "={{ $('Gmail Trigger').item.json.threadId }}",
           "sendTo": "={{ $('Gmail Trigger').item.json.from.value[0].address }}"
         }
       },
-      "id": "f28a413b-29f1-5752-b87a-2b920d368de0",
-      "name": "Save as Gmail draft",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1220,
-        120
+        1216,
+        128
       ],
+      "id": "338544bc-d056-4d88-a5c1-b154ddc9f3ef",
+      "name": "Save as Gmail draft",
+      "webhookId": "35f67632-c60f-4022-b37b-8085953934ef",
       "credentials": {
         "gmailOAuth2": {
-          "id": "",
-          "name": "Gmail account"
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
         }
       }
     },
@@ -186,23 +186,25 @@
       "parameters": {
         "operation": "addLabels",
         "messageId": "={{ $('Gmail Trigger').item.json.id }}",
-        "labelIds": []
+        "labelIds": [
+          "Label_3509266867313336557"
+        ]
       },
-      "id": "8e5147cc-95e8-5a94-9204-0c30056cce05",
-      "name": "Label: 0450 Jobs",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        620,
+        624,
         320
       ],
+      "id": "95f7c428-ebd7-40e1-bcb1-125fba781f77",
+      "name": "Label: 0450 Jobs",
+      "webhookId": "e90cf7c3-205e-4312-91de-daf80b0d85d3",
       "credentials": {
         "gmailOAuth2": {
-          "id": "",
-          "name": "Gmail account"
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
         }
-      },
-      "onError": "continueRegularOutput"
+      }
     },
     {
       "parameters": {
@@ -212,63 +214,35 @@
           "INBOX"
         ]
       },
-      "id": "cf185d92-1149-5d3d-aa2b-7bfaafbb453a",
-      "name": "Archive promotion",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        620,
-        500
+        624,
+        496
       ],
+      "id": "fd1ed1c9-68b0-47c4-b6d6-9574df97c767",
+      "name": "Archive promotion",
+      "webhookId": "e98e6252-b071-4eb2-ba7f-ddc9b791ec9d",
       "credentials": {
         "gmailOAuth2": {
-          "id": "",
-          "name": "Gmail account"
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
         }
       }
     },
     {
       "parameters": {},
-      "id": "5a5e0845-d894-5b8c-bb12-501113d34312",
-      "name": "No action",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        620,
-        680
-      ]
-    },
-    {
-      "parameters": {
-        "width": 560,
-        "height": 420,
-        "content": "## 0450 Lead Desk (Day 2)\n**Trigger → Logic → Action**\n\n1. Connect **Gmail** (use the 0450 business inbox, not the email tied to your bank or investments) on the trigger and the four Gmail nodes.\n2. Connect **OpenRouter** on both model nodes (or swap them for any chat model).\n3. In Gmail create two labels: `0450 Lead` and `0450 Jobs`. Pick them in the two *Label* nodes.\n4. Test with *Fetch test event*, one node at a time. Then **Publish**.\n\nReplies are saved as **drafts**, never sent. You read and send every one."
-      },
-      "id": "8775d1b2-7031-5214-b2c1-b777130b4cbc",
-      "name": "Setup note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -60,
-        -260
-      ]
-    },
-    {
-      "parameters": {
-        "width": 300,
-        "height": 200,
-        "content": "### Human in the loop\nThe AI never sends. It writes a draft in the same Gmail thread, so you check the tone and facts and press Send yourself."
-      },
-      "id": "009bc718-7553-56a6-b1b3-9850bff5051a",
-      "name": "Why drafts",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1140,
-        -120
-      ]
+        624,
+        688
+      ],
+      "id": "5e19b035-70f9-4077-be51-8744e66e7d4e",
+      "name": "No action"
     }
   ],
+  "pinData": {},
   "connections": {
     "Gmail Trigger": {
       "main": [
@@ -320,6 +294,17 @@
         ]
       ]
     },
+    "OpenRouter model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify enquiry",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Label: 0450 Lead": {
       "main": [
         [
@@ -342,17 +327,6 @@
         ]
       ]
     },
-    "OpenRouter model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Classify enquiry",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "OpenRouter model (reply)": {
       "ai_languageModel": [
         [
@@ -365,9 +339,16 @@
       ]
     }
   },
+  "active": true,
   "settings": {
-    "executionOrder": "v1"
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "RaUnaWyXBo7fcZ1R"
   },
-  "pinData": {},
-  "active": false
+  "versionId": "d0315c22-ef27-4059-95b0-1fd1f6c62de7",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "rw57yNNQxvhcUztU",
+  "tags": []
 }
