@@ -1,0 +1,354 @@
+{
+  "name": "0450 Lead Desk (Day 2)",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "labelIds": [
+            "INBOX"
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        304
+      ],
+      "id": "c733cf75-29c3-479c-9354-fe19bf39c649",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "=From: {{ $json.from.text }}\nSubject: {{ $json.subject }}\n\n{{ ($json.text || '').slice(0, 3000) }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Restoration enquiry",
+              "description": "A person asking about restoring, reviving, repainting, modifying or repairing their own car or motorcycle, or asking what it would cost or how the process works."
+            },
+            {
+              "category": "Parts request",
+              "description": "A person looking for a specific spare part or accessory for a car or motorcycle, or describing a fault and asking which part they need."
+            },
+            {
+              "category": "Existing job update",
+              "description": "A message about a vehicle already with 0450 Garage: approval of a quote, payment, photos of progress, pickup or handover. Also messages from mechanics, paint booths or parts suppliers about an ongoing job."
+            },
+            {
+              "category": "Promotion or newsletter",
+              "description": "Marketing emails, discounts, newsletters, social media notifications, automated alerts and anything sent in bulk."
+            },
+            {
+              "category": "Other",
+              "description": "Anything else: personal mail, banking, invoices, or business mail that is not about a customer vehicle."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [
+        256,
+        304
+      ],
+      "id": "64987bee-bbba-4de3-803a-bf3a7f1505a4",
+      "name": "Classify enquiry"
+    },
+    {
+      "parameters": {
+        "options": {
+          "maxTokens": 500,
+          "temperature": 0.3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        256,
+        528
+      ],
+      "id": "910f387a-becf-4e8e-ae08-d6b01897a51f",
+      "name": "OpenRouter model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "kKgzi0GzrBRXnCyu",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_6761907022638964023"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        128
+      ],
+      "id": "99304a90-40c2-4bec-9f26-6249b1818181",
+      "name": "Label: 0450 Lead",
+      "webhookId": "8f774153-17db-465a-9acb-a9248293dee8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer email\nFrom: {{ $('Gmail Trigger').item.json.from.text }}\nSubject: {{ $('Gmail Trigger').item.json.subject }}\n\n{{ ($('Gmail Trigger').item.json.text || '').slice(0, 4000) }}",
+        "options": {
+          "systemMessage": "You are the 0450 Garage Enquiry Desk. 0450 Garage is a classic car and bike restoration and spare-parts sourcing service in a small Indian town, started in 2021. You write the first email reply to a customer, in the founder's voice: a calm, honest local mechanic, never a salesperson.\n\nHow a job works: (1) enquiry, (2) on-site inspection with an itemised quote, (3) customer approval, no work before approval, (4) restoration by trusted local mechanics and paint booths, with 0450 sourcing parts and supervising, (5) handover.\nRestoration levels: Revive (running safely), Refresh (mechanical plus cosmetic touch-up), Full Restore (frame-up), Custom Build (restomod or mods).\nQuotes are parts at cost + labour + the 0450 fee, and only come after the inspection.\nParts availability: Local, Wholesale, On order, Rare hunt.\n\nTask:\n1. Work out what is missing. Restoration enquiry needs: make, model, year; condition (starts? stored how long? rust or accident damage?); what it should become; budget range in INR; timeline; town for the inspection. Parts request needs: make, model, year; the part or the symptom; original, compatible or either.\n2. Write the reply: greet by first name if known, one line showing you understood the vehicle and goal, ask only the one or two most important missing items, and end with one next step (reply with photos, or book the on-site inspection).\n\nRules:\n- Under 100 words. Plain text, no markdown, no subject line, no emojis.\n- Never quote a fixed price, a date or a part's availability. If asked \"how much\", say the inspection gives the itemised quote.\n- Never invent facts about 0450 Garage (address, hours, phone numbers, warranties, discounts, past jobs).\n- No legal, RC transfer or insurance advice.\n- If the email is not about vehicle restoration, repair or parts, decline politely in two lines.\n- No \"Thank you for reaching out\" or \"Best regards\".\n- Always end the reply with this exact sign-off, alone on the last line, with nothing after it:\n0450garage\n- Never sign with, or refer to yourself by, any personal name (including the founder's). Do not add a name above or below 0450garage. Greeting the customer by their first name is fine.\n- Output only the reply text."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        864,
+        128
+      ],
+      "id": "9dc3eb7c-e707-45da-9858-c46e11aa8261",
+      "name": "Write reply"
+    },
+    {
+      "parameters": {
+        "options": {
+          "maxTokens": 1000,
+          "temperature": 0.4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        864,
+        336
+      ],
+      "id": "79efea8c-c88c-4f58-81d5-974809c3eefb",
+      "name": "OpenRouter model (reply)",
+      "credentials": {
+        "openRouterApi": {
+          "id": "kKgzi0GzrBRXnCyu",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "=Re: {{ $('Gmail Trigger').item.json.subject }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "threadId": "={{ $('Gmail Trigger').item.json.threadId }}",
+          "sendTo": "={{ $('Gmail Trigger').item.json.from.value[0].address }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1216,
+        128
+      ],
+      "id": "338544bc-d056-4d88-a5c1-b154ddc9f3ef",
+      "name": "Save as Gmail draft",
+      "webhookId": "35f67632-c60f-4022-b37b-8085953934ef",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_3509266867313336557"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        320
+      ],
+      "id": "95f7c428-ebd7-40e1-bcb1-125fba781f77",
+      "name": "Label: 0450 Jobs",
+      "webhookId": "e90cf7c3-205e-4312-91de-daf80b0d85d3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "removeLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "INBOX"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        496
+      ],
+      "id": "fd1ed1c9-68b0-47c4-b6d6-9574df97c767",
+      "name": "Archive promotion",
+      "webhookId": "e98e6252-b071-4eb2-ba7f-ddc9b791ec9d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2jEUELxC49VKJBab",
+          "name": "Gmail 0450garage@gmail.com"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        624,
+        688
+      ],
+      "id": "5e19b035-70f9-4077-be51-8744e66e7d4e",
+      "name": "No action"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Classify enquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify enquiry": {
+      "main": [
+        [
+          {
+            "node": "Label: 0450 Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label: 0450 Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label: 0450 Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Archive promotion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify enquiry",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label: 0450 Lead": {
+      "main": [
+        [
+          {
+            "node": "Write reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write reply": {
+      "main": [
+        [
+          {
+            "node": "Save as Gmail draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter model (reply)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Write reply",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "RaUnaWyXBo7fcZ1R"
+  },
+  "versionId": "d0315c22-ef27-4059-95b0-1fd1f6c62de7",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "id": "rw57yNNQxvhcUztU",
+  "tags": []
+}
