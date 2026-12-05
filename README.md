@@ -1,32 +1,75 @@
-# 0450 Garage × 7-Day AI Challenge
+# 0450 Garage · AI Challenge Builds
 
-One build a day for the GrowthSchool **7-Day AI Challenge** (27 Nov – 5 Dec 2026). Each day's session becomes a working tool for **0450 Garage**, my classic car and bike restoration and spare-parts business. Over the week the tools add up to one AI-assisted workflow: **lead → brief → inspection → quote → parts → handover**.
+A set of practical tools for 0450 Garage, a classic car and motorcycle restoration and spare-parts sourcing business. The goal is one owner-reviewed workflow:
 
-Related repo: [0450garage-restoration](https://github.com/dharmatejav-lab/0450garage-restoration), the business's landing site with the parts catalogue and WhatsApp enquiry forms.
+**Enquiry → vehicle brief → inspection → quote → parts sourcing → confirmed work → handover**
 
-## The 7-day roadmap
+The official Garage site and brand are in [0450garage-restoration](https://github.com/dharmatejav-lab/0450garage-restoration). These tools use its cream (#F4E9E3) and espresso (#331C10) palette, line-art logo, Bebas Neue headings and Outfit body text.
 
-| Day | Session | 0450 Garage build | Status |
-|---|---|---|---|
-| **0** · 27 Nov | Gen AI Foundations: how LLMs work, prompting, system prompts | **[Restoration Advisor](day-0-restoration-advisor/)**: a chat advisor driven by a CoStar system prompt that interviews the customer one question at a time and writes an inspection-ready restoration brief. It also has a bad-vs-CoStar prompt lab and a token meter. | ✅ Built |
-| **1** · 28 Nov | Workflows, vibe coding, product building | **Parts Finder**: the customer describes a symptom ("bike won't idle") and gets the likely parts, matched against the 41-part catalogue, plus a research chain that drafts sourcing options. | Planned |
-| **2** · 29 Nov | Agentic AI, Custom GPTs and n8n automations | **[Lead Desk](day-2-lead-desk/)**: an Enquiry Desk bot (Custom GPT or Gemini Gem, Role/Objective/Context/Instructions/Notes prompt plus a knowledge file) that turns any enquiry into a WhatsApp-ready reply and a lead card, and an n8n workflow that sorts the Gmail inbox and saves AI replies to enquiries as drafts. | ✅ Built |
-| **3** · 30 Nov | Image, audio and video | **Restoration Visualiser**: upload a photo of the vehicle and get an AI "after restoration" render, plus a before/after reel script and voice-over for Instagram. | Planned |
-| **4** · 1 Dec | MCP and skills | **0450 Quote skill**: a Claude skill that turns an inspection note into the three-part quote (parts at cost + labour + 0450 fee). Connectors log it to Sheets, draft the email in Gmail and book the inspection in Calendar. | Planned |
-| 5 · 2 Dec | Break and live Q&A | Polish, fix and write up. | |
-| **6** · 3 Dec | Automating workflows (n8n) | **Lead pipeline**: WhatsApp or form lead → Google Sheet → inspection slot on Calendar → confirmation message, built one node at a time. | Planned |
-| **7** · 4 Dec | Build your agent | **Parts Hunter agent**: remembers open part requests, checks sources on a schedule and sends a daily report. | Planned |
-| Bonus · 5 Dec | Multi-agent systems | **0450 crew**: researcher, quote writer, checker and delivery agents wired into one system. | Planned |
+## Roadmap and build status
 
-## Run Day 0
+| Day | Build | Status |
+|---|---|---|
+| 0 | [Restoration Advisor](day-0-restoration-advisor/) — one-question interview and inspection-ready brief | Built; customer-facing brand pass prepared |
+| 1 | [Parts Finder](day-1-parts-finder/) — symptom and vehicle input matched against the Garage's 41-part catalog; prepares a WhatsApp enquiry | MVP built; matching is a transparent rules-based shortlist, not diagnosis or live stock |
+| 2 | [Lead Desk](day-2-lead-desk/) — enquiry prompt, Garage knowledge file and Gmail/n8n workflow | Challenge build already present; configure accounts and labels locally |
+| 3 | [Restoration Visualiser](day-3-restoration-visualiser/) — photo reference, image prompt, reel storyboard and voice-over draft | MVP built; image generation itself uses a separately connected image tool |
+| 4 | [Quote Skill and Builder](day-4-quote-skill/) — quote-writing guardrails and printable three-part estimate | MVP built; Sheets, Gmail and Calendar connectors require account setup |
+| 5 | [Polish and release checklist](day-5-polish/release-checklist.md) | Checklist prepared; complete it before customer launch |
+| 6 | [Lead Pipeline](day-6-lead-pipeline/) — webhook validation and Google Sheets intake workflow | Inactive n8n starter prepared; credentials and confirmed-slot process required |
+| 7 | [Parts Hunter](day-7-parts-hunter/) — request tracker, research prompt and daily owner-reviewed digest process | MVP kit prepared; scheduled search needs a chosen search provider and account |
+| Bonus | [0450 Crew](bonus-0450-crew/) — researcher, quote writer, checker and delivery handoffs | Workflow design and prompt pack prepared; no autonomous sends or orders |
+
+These are reviewable starting builds. External accounts are not connected in this repository, so the n8n, Calendar, Gmail, image generation and scheduled web research steps are not live. No customer messages are sent and no parts are ordered by these starters.
+
+## Build plan
+
+### Day 0 · Restoration Advisor
+Keep the existing CoStar interview flow. Present it as a Garage customer tool, keep the brand consistent and make the final brief easy to take to an inspection. Confirm the Garage's town, service terms and price-related wording before launch. **Current output:** existing advisor app with the customer-facing header prepared in this branch.
+
+### Day 1 · Parts Finder
+Use the same 41-part catalog as the Garage website. Ask for vehicle type, make/model/year and symptom; return a small likely-parts shortlist with typical sourcing route. Explain that the list is not a diagnosis or live availability. Prepare a WhatsApp message containing the customer's vehicle and symptom so 0450 can confirm fitment and price. **Current output:** branded single-page MVP with simple, inspectable symptom-to-category rules and a confirmation link.
+
+### Day 2 · Lead Desk
+Use the existing enquiry prompt and knowledge file for restoration and parts leads. Keep generated replies as drafts; add real contact/price facts to the knowledge file only after confirming them. Import the workflow into the owner's n8n instance, choose the business Gmail and labels, run the sample enquiries and review drafts before enabling. **Current output:** existing prompt and workflow exports; local account configuration remains.
+
+### Day 3 · Restoration Visualiser
+Let the owner/customer upload a reference photo, pick a restoration direction and list features to preserve. Create a copyable image-generation brief and a short before/after reel/voice-over draft. Treat renders as concepts, preserve the original vehicle identity and require human approval. **Current output:** branded local photo preview and prompt/storyboard builder; connect a chosen image model for actual renders.
+
+### Day 4 · Quote Skill
+Turn inspection notes and confirmed supplier/labour figures into three visible sections: parts at cost, labour/paint and 0450 fee. Keep unknowns marked “To confirm”; do not invent prices, dates, availability, tax or warranty. Print a customer estimate and an internal missing-items checklist. **Current output:** quote-writing Skill and browser quote builder; the owner enters and checks figures. Sheets/Gmail/Calendar are integration steps after account connection.
+
+### Day 5 · Polish, fix and write up
+Review each page on mobile and desktop; confirm contact and service details; review accessibility, privacy, source links, WhatsApp prefill, empty states and all safety/price wording. Keep automations inactive until credentials, tests and a human review path are in place. Record version, limitations and the next review date in the [release checklist](day-5-polish/release-checklist.md).
+
+### Day 6 · Lead Pipeline
+Accept an enquiry through a private server-side webhook, validate it, and add it to a private Google Sheet. The owner checks the calendar and confirms the inspection slot before creating an event or messaging the customer. **Current output:** inactive n8n webhook/Sheets starter plus sample payload. Calendar and customer confirmation are intentionally left for configuration after the real account and slot-confirmation path are selected.
+
+### Day 7 · Parts Hunter
+Track one row per open sourcing request. Confirm exact vehicle identifiers, search model-specific queries, record source URL/fitment/condition/price/date/confidence, and prepare a daily owner-reviewed digest. Never contact vendors, place orders or share customer contact details. **Current output:** tracker template and research prompt. Scheduled web search requires a selected provider and credential.
+
+### Bonus · 0450 Crew
+Pass structured facts between a Researcher, Quote Writer, Checker and Delivery role. The Checker returns pass/revise and the owner approves before any customer message, calendar booking or order. **Current output:** handoff schema and role prompts; this is a controlled workflow design, not autonomous agents connected to customer systems.
+
+## Run the apps
+
+Day 0 requires Node 24 and an Anthropic API key:
 
 ```bash
 cd day-0-restoration-advisor
 npm install
-cp .env.example .env   # then put your Anthropic API key in .env
-npm start              # http://localhost:4500
+cp .env.example .env
+# Add ANTHROPIC_API_KEY to .env
+npm start
 ```
 
-Needs Node 22+. The API key stays on the server and is never sent to the browser.
+Day 1 and Day 3 are static pages and can be opened in a browser. Day 4's Quote Builder is a static page; use Print / Save PDF. The local pages reference the official public logo and Google Fonts.
 
-To deploy on Vercel, see [day-0-restoration-advisor/README.md](day-0-restoration-advisor/README.md#deploy-on-vercel).
+## Setup and release notes
+
+- Never commit API keys, OAuth tokens, customer photos or private enquiry data.
+- Set API spend limits before sharing any AI-backed page.
+- The catalog availability labels are typical sourcing routes, not live inventory.
+- Keep workflows inactive until credentials and test data are configured in your own n8n instance.
+- Confirm the real town, inspection fee, payment schedule, warranty and service details in the Garage site before sending estimates.
+- Use the [Day 5 checklist](day-5-polish/release-checklist.md) before a customer launch.
