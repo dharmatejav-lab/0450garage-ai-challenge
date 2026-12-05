@@ -22,6 +22,21 @@ The official Garage site and brand are in [0450garage-restoration](https://githu
 
 These are reviewable starting builds. External accounts are not connected in this repository, so the n8n, Calendar, Gmail, image generation and scheduled web research steps are not live. No customer messages are sent and no parts are ordered by these starters.
 
+## Vercel deployments
+
+The customer-facing and owner-only browser tools are deployed from the review branch. The Garage homepage is a separate project.
+
+| Tool | URL | Access |
+|---|---|---|
+| Garage homepage | https://0450garage-restoration.vercel.app | Public; confirm the marked business details before customer use |
+| Restoration Advisor | https://day-0-restoration-advisor-f87vpfjyk-dharmatejav-lab.vercel.app | Public preview; chat needs `ANTHROPIC_API_KEY` |
+| Parts Finder | https://0450garage-parts-finder.vercel.app | Public |
+| Restoration Visualiser | https://0450garage-restoration-visualiser.vercel.app | Public; creates prompts/storyboards, not image renders |
+| Quote Builder | https://0450garage-quote-builder.vercel.app | Vercel team sign-in required |
+| Parts Hunter | https://0450garage-parts-hunter.vercel.app | Vercel team sign-in required |
+
+Quote Builder and Parts Hunter are owner tools and have Vercel Authentication enabled. Keep them off any future custom domain unless a separate access control is added. Day 2, Day 5, Day 6 and Bonus are prompt, checklist or workflow files rather than standalone web apps; Gmail, Sheets, Calendar, n8n, image generation and scheduled research still need account setup.
+
 ## Build plan
 
 ### Day 0 · Restoration Advisor
