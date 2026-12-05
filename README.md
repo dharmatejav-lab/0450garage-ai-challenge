@@ -17,7 +17,7 @@ The official Garage site and brand are in [0450garage-restoration](https://githu
 | 4 | [Quote Skill and Builder](day-4-quote-skill/) — quote-writing guardrails and printable three-part estimate | MVP built; Sheets, Gmail and Calendar connectors require account setup |
 | 5 | [Polish and release checklist](day-5-polish/release-checklist.md) | Checklist prepared; complete it before customer launch |
 | 6 | [Lead Pipeline](day-6-lead-pipeline/) — webhook validation and Google Sheets intake workflow | Inactive n8n starter prepared; credentials and confirmed-slot process required |
-| 7 | [Parts Hunter](day-7-parts-hunter/) — request tracker, research prompt and daily owner-reviewed digest process | MVP kit prepared; scheduled search needs a chosen search provider and account |
+| 7 | [Parts Hunter](day-7-parts-hunter/) — local sourcing workspace, request tracker and research prompt | Local research workspace built; automatic scheduled search needs a provider and account |
 | Bonus | [0450 Crew](bonus-0450-crew/) — researcher, quote writer, checker and delivery handoffs | Workflow design and prompt pack prepared; no autonomous sends or orders |
 
 These are reviewable starting builds. External accounts are not connected in this repository, so the n8n, Calendar, Gmail, image generation and scheduled web research steps are not live. No customer messages are sent and no parts are ordered by these starters.
@@ -46,7 +46,7 @@ Review each page on mobile and desktop; confirm contact and service details; rev
 Accept an enquiry through a private server-side webhook, validate it, and add it to a private Google Sheet. The owner checks the calendar and confirms the inspection slot before creating an event or messaging the customer. **Current output:** inactive n8n webhook/Sheets starter plus sample payload. Calendar and customer confirmation are intentionally left for configuration after the real account and slot-confirmation path are selected.
 
 ### Day 7 · Parts Hunter
-Track one row per open sourcing request. Confirm exact vehicle identifiers, search model-specific queries, record source URL/fitment/condition/price/date/confidence, and prepare a daily owner-reviewed digest. Never contact vendors, place orders or share customer contact details. **Current output:** tracker template and research prompt. Scheduled web search requires a selected provider and credential.
+Track one row per open sourcing request. Confirm exact vehicle identifiers, search model-specific queries, record source URL/fitment/condition/price/date/confidence, and prepare a daily owner-reviewed digest. Never contact vendors, place orders or share customer contact details. **Current output:** browser workspace with local save/export, Google search links, evidence fields, tracker template and research prompt. Scheduled source checks require a selected provider and credential.
 
 ### Bonus · 0450 Crew
 Pass structured facts between a Researcher, Quote Writer, Checker and Delivery role. The Checker returns pass/revise and the owner approves before any customer message, calendar booking or order. **Current output:** handoff schema and role prompts; this is a controlled workflow design, not autonomous agents connected to customer systems.
