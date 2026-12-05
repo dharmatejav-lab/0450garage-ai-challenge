@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0450 Restoration Advisor</title>
+<title>0450 Garage | Restoration Advisor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +16,10 @@
 body{margin:0;background:var(--cream);color:var(--brown);font-family:var(--f-text);font-size:16px;line-height:1.5}
 header{background:var(--brown);color:var(--cream);padding:18px 16px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header .wrap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:0}
+header .brand{display:flex;align-items:center;flex:0 0 auto;margin-right:8px}
+header .brand img{display:block;width:auto;height:56px;max-width:100%}
+header .intro{display:grid;gap:6px}
 h1{font-family:var(--f-disp);font-weight:400;letter-spacing:.04em;font-size:38px;margin:0;line-height:1}
 header p{margin:0;color:#D7C3B6;font-size:14px}
 .tag{font-size:12px;border:1px solid #6B4A38;border-radius:99px;padding:2px 10px;color:#D7C3B6;margin-left:auto}
@@ -64,14 +67,14 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-rad
 .steps li{background:var(--cream2);border-radius:8px;padding:6px 10px}
 .steps li.hl{background:var(--brown);color:var(--cream)}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}h1{font-size:32px}.tag{margin-left:0}.msg{max-width:96%}}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}h1{font-size:32px}.tag{margin-left:0}header .brand img{height:44px}.msg{max-width:96%}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>0450 Restoration Advisor</h1>
-  <p>Tell us about your vehicle. Get an inspection-ready restoration brief.</p>
-  <span class="tag">7-Day AI Challenge · Day 0</span>
+  <a class="brand" href="https://github.com/dharmatejav-lab/0450garage-restoration" aria-label="0450 Garage home"><img src="https://raw.githubusercontent.com/dharmatejav-lab/0450garage-restoration/main/assets/brand/logo-light.png" alt="0450 Garage"></a>
+  <div class="intro"><h1>Restoration Advisor</h1><p>Tell us about your vehicle. Get an inspection-ready restoration brief.</p></div>
+  <span class="tag">Customer restoration planning</span>
 </div></header>
 
 <main class="wrap">
@@ -140,7 +143,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30p
     </div>
   </section>
 </main>
-<footer>0450 Garage · Restoration &amp; Spare Parts · Built with Claude for the 7-Day AI Challenge</footer>
+<footer>0450 Garage · Restoration &amp; Spare Parts · Plan your restoration with our advisor</footer>
 
 <script>
 const $ = (s) => document.querySelector(s);
