@@ -1,4 +1,4 @@
-# Day 7 · 0450 Parts Hunter
+# Day 7 · 0450 Parts Hunter\n\nOpen [Parts Hunter workspace](index.html) in a browser to add requests, open model-specific search links, record source evidence and export a daily report. Requests remain in local browser storage until cleared or exported.
 
 Parts Hunter is a daily research assistant for hard-to-source requests. It keeps a tracker, creates model-specific search tasks, records candidate sources and prepares a digest for the owner.
 
