@@ -1,0 +1,9 @@
+{
+  "name": "Test Customer",
+  "phone": "+919999999999",
+  "email": "test@example.com",
+  "vehicle": "1982 Yezdi Classic",
+  "year": "1982",
+  "request": "Carburettor stalls at idle",
+  "preferredWindow": "Saturday morning"
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>0450 Restoration Advisor</title>
+<title>0450 Garage | Restoration Advisor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,14 +14,23 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--brown);font-family:var(--f-text);font-size:16px;line-height:1.5}
-header{background:var(--brown);color:var(--cream);padding:18px 16px}
+header{background:var(--cream);color:var(--brown);padding:18px 16px;border-bottom:1px solid var(--line)}
+header .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--brown)}
+header .brand img{height:54px;width:auto;display:block}
+header .intro{display:grid;gap:5px}
+header .wrap{align-items:center}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-header .wrap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:0}
+header .brand{display:flex;align-items:center;flex:0 0 auto;margin-right:8px}
+header .brand img{display:block;width:auto;height:56px;max-width:100%}
+header .intro{display:grid;gap:6px}
 h1{font-family:var(--f-disp);font-weight:400;letter-spacing:.04em;font-size:38px;margin:0;line-height:1}
-header p{margin:0;color:#D7C3B6;font-size:14px}
-.tag{font-size:12px;border:1px solid #6B4A38;border-radius:99px;padding:2px 10px;color:#D7C3B6;margin-left:auto}
+header p{margin:0;color:var(--muted);font-size:14px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--muted);margin-left:auto}
 main.wrap{padding:22px 16px 40px}
-.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs{display:none!important}
+#lab,#tokens{display:none!important}
+.panel#advisor{display:block}
 .tabs button{font:600 14px var(--f-text);padding:8px 16px;border-radius:99px;border:1.5px solid var(--brown);background:transparent;color:var(--brown);cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--brown);color:var(--cream)}
 .panel{display:none}.panel.on{display:block}
@@ -64,14 +73,14 @@ pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-rad
 .steps li{background:var(--cream2);border-radius:8px;padding:6px 10px}
 .steps li.hl{background:var(--brown);color:var(--cream)}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30px}
-@media (max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}h1{font-size:32px}.tag{margin-left:0}.msg{max-width:96%}}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}h1{font-size:32px}.tag{margin-left:0}header .brand img{height:44px}.msg{max-width:96%}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>0450 Restoration Advisor</h1>
-  <p>Tell us about your vehicle. Get an inspection-ready restoration brief.</p>
-  <span class="tag">7-Day AI Challenge · Day 0</span>
+  <div class="brand"><img src="https://raw.githubusercontent.com/dharmatejav-lab/0450garage-restoration/main/assets/brand/logo-on-cream.png" alt="0450 Garage">
+  <div class="intro"><h1>Restoration Advisor</h1><p>Tell us about your vehicle. Get an inspection-ready restoration brief.</p></div></div>
+  <span class="tag">Customer restoration planning</span>
 </div></header>
 
 <main class="wrap">
@@ -84,8 +93,8 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30p
   <!-- 1. Advisor chat: system prompt + one-question-at-a-time interview -->
   <section class="panel on" id="advisor">
     <div class="card">
-      <h2>Advisor chat</h2>
-      <p class="lede">The advisor asks one question at a time, like the coffee-shop barista, then writes a restoration brief: recommended level, work list, parts availability and a rough budget band.</p>
+      <h2>Tell us about your vehicle</h2>
+      <p class="lede">Share what you know. We’ll ask one question at a time, then prepare a brief for the inspection, with your goals, possible work, parts to check and open questions. Any budget band is an early estimate, not a quote.</p>
       <div class="chips" id="starters">
         <button class="chip">I have my grandfather's 1978 Yezdi Roadking. It hasn't started in 6 years.</button>
         <button class="chip">Want to restore an old Bajaj Chetak scooter for my daughter</button>
@@ -140,7 +149,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30p
     </div>
   </section>
 </main>
-<footer>0450 Garage · Restoration &amp; Spare Parts · Built with Claude for the 7-Day AI Challenge</footer>
+<footer>0450 Garage · Restoration &amp; Spare Parts · <a href="https://wa.me/919494144921?text=Hi%200450%20Garage%2C%20I%27d%20like%20to%20discuss%20a%20restoration%20inspection." target="_blank" rel="noopener">WhatsApp us about an inspection</a></footer>
 
 <script>
 const $ = (s) => document.querySelector(s);

@@ -1,0 +1,13 @@
+{
+  "jobId": "",
+  "stage": "research",
+  "facts": [],
+  "sources": [],
+  "unknowns": [],
+  "decisionsNeeded": [],
+  "nextOwner": "researcher",
+  "approval": {
+    "ownerApproved": false,
+    "checkerStatus": "pending"
+  }
+}
