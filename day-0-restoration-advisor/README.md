@@ -1,54 +1,33 @@
 # Day 0 · 0450 Restoration Advisor
 
-**Session:** Foundations of Generative AI (7-Day AI Challenge, 27 Nov 2026)
+The Garage customer page asks one question at a time about the vehicle, condition, goal, original parts to keep, budget and timeline, then prepares an inspection-ready brief. The brief includes a recommended level, likely work and parts to check, inspection questions, a rough budget band marked as an estimate, and a WhatsApp next step.
 
-A customer messages "I want to restore my old bike, how much?" An AI with no context can only guess. This advisor asks one question at a time (vehicle, condition, goal, original parts to keep, budget, timeline, town), then writes a restoration brief that is ready for the on-site inspection:
-
-- the recommended level (Revive / Refresh / Full Restore / Custom Build)
-- a work list with the parts likely needed and their availability (Local / Wholesale / On order / Rare hunt)
-- what to check at the inspection
-- a rough budget band, clearly marked as an estimate
-- the next step: book the inspection on WhatsApp
-
-## What Day 0 taught, and where it is in the code
-
-| Session idea | In this project |
-|---|---|
-| **AI is a context engine, not a search engine.** Without context it assumes. | **Prompt lab** tab: the same message goes to a bare prompt and to the CoStar prompt, side by side. |
-| **System prompt vs user prompt** (the Iron Man analogy) | [`prompts.mjs`](prompts.mjs): one fixed system prompt for every customer; each customer's messages are the user prompts. |
-| **The CoStar framework**: Context, Objective, Steps, Tools/format, Audience, Reflection | The system prompt follows CoStar, including a **Reflection** check before the final brief. |
-| **"Ask me one question at a time"** (the fitness-coach demo and the coffee-shop analogy) | Step 1 of the prompt. |
-| **Tokenization and cost**: you pay per token | **Token meter** tab: counts tokens with Claude's tokenizer (`countTokens`). The chat shows tokens and cost for every turn. |
-| **Boundaries come from the system prompt** | The advisor politely declines anything that isn't about restoration. |
+The customer view uses the official Garage logo, cream/espresso colors and Bebas Neue/Outfit type. The challenge-only Prompt Lab and Token Meter are hidden from the customer interface. The CoStar prompt, model boundary and input limits remain in the server code.
 
 ## Files
-
-```
-public/index.html  The UI in the 0450 brand: chat, prompt lab, token meter
-api/chat.mjs       POST /api/chat    one advisor turn   (Vercel function)
-api/tokens.mjs     POST /api/tokens  token count + cost (Vercel function)
-api/config.mjs     GET  /api/config  model + prompts    (Vercel function)
-lib/advisor.mjs    Shared logic: Claude calls, input limits, rate limit, errors
-prompts.mjs        The CoStar system prompt and the "bad prompt" baseline
-scripts/dev-server.mjs  Local dev server that runs the same api/ handlers
-vercel.json        Serves public/ as static files; 60 s function timeout
-```
+- public/index.html — branded customer interface and WhatsApp CTA
+- api/chat.mjs — advisor turn endpoint
+- api/tokens.mjs — token counting endpoint
+- api/config.mjs — model and prompt configuration
+- lib/advisor.mjs — Claude calls, input limits, rate limiting and errors
+- prompts.mjs — CoStar system prompt and baseline prompt
+- scripts/dev-server.mjs — local server using the same handlers
+- vercel.json — static app and serverless API routes
 
 ## Run locally
-
 ```bash
 npm install
-cp .env.example .env   # add ANTHROPIC_API_KEY
-npm start              # http://localhost:4500
+cp .env.example .env
+# Add ANTHROPIC_API_KEY to .env
+npm start
 ```
+Open http://localhost:4500. Requires the Node version declared in package.json.
 
-## Deploy on Vercel
+## Deploy
+Import the repository into Vercel and set the root directory to day-0-restoration-advisor. Add ANTHROPIC_API_KEY as an environment variable. Set a monthly spend cap before sharing the public link: each chat uses the configured API key.
 
-1. In Vercel: **Add New → Project → Import** `dharmatejav-lab/0450garage-ai-challenge`.
-2. **Root Directory:** `day-0-restoration-advisor`. Framework preset: **Other**. Leave the build settings empty.
-3. **Environment Variables:** add `ANTHROPIC_API_KEY` with your key.
-4. Click **Deploy**. After that, every push to `main` redeploys automatically.
-
-**Protect your key.** The link is public and every chat is billed to your API key. The app caps message length, conversation length and reply length, and rate-limits each visitor. The only hard limit is a **monthly spend limit** on the key's workspace in the Anthropic Console, so set one before you share the link.
-
-The model is Claude Opus 5.5 at low effort, which is quick and cheap for chat. If a request is declined, the server-side fallback setting retries it automatically on a fallback model.
+## Customer-facing limits
+- Budget bands are early estimates, not quotes.
+- Fitment, current stock, exact price and restoration scope require owner confirmation.
+- The customer view sends chat text to the configured server-side model. Do not paste sensitive personal information.
+- The WhatsApp button opens a draft; it does not send without the customer's action.
