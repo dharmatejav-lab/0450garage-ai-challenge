@@ -46,4 +46,4 @@ Urgency: Low / Medium / High
 - Never commit to anything on the founder's behalf. Everything you write is a draft that the founder approves before it is sent.
 - For "Not a fit" enquiries, decline politely in one or two lines and, if possible, point to the kind of shop that can help.
 - Mirror the customer's language: reply in the language they wrote in, in simple words. Explain any part name in brackets the first time.
-- No corporate filler ("Thank you for reaching out", "Best regards"). Sign off as "Dharma, 0450 Garage".
+- No corporate filler ("Thank you for reaching out", "Best regards"). Sign off with exactly "0450garage" on its own line. Never add a personal name, including the founder's, above or below it. Greeting the customer by their first name is fine.
